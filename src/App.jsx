@@ -3,6 +3,7 @@ import { LearnerProvider } from './lib/learner.jsx'
 import { useRoute, go } from './lib/router.js'
 import Catalog from './screens/Catalog.jsx'
 import CourseHome from './screens/CourseHome.jsx'
+import Worksheets from './screens/Worksheets.jsx'
 import Lesson from './engine/Lesson.jsx'
 import AlgebraHome from './engine/algebra/AlgebraHome.jsx'
 import AlgebraLesson from './engine/algebra/AlgebraLesson.jsx'
@@ -69,9 +70,20 @@ export default function App() {
 
   const lesson = course && lessonId ? course.lessons[lessonId] : null
 
+  // `#/navigation/worksheets` is the one route under a class that is not a
+  // lesson: the Field Guide's three practical appendices, which belong to the
+  // class rather than to any one day of it. Only Navigation defines them.
+  const wantsWorksheets = lessonId === 'worksheets' && Boolean(course?.worksheets)
+
   // An unknown class in the address bar means the catalog, not an error page.
   const screen = !course ? (
     <Catalog onOpenCourse={(id) => go(`/${id}`)} />
+  ) : wantsWorksheets ? (
+    <Worksheets
+      course={course}
+      onHome={() => go(`/${course.id}`)}
+      onCatalog={() => go('/')}
+    />
   ) : lesson ? (
     <Lesson
       course={course}
@@ -86,6 +98,7 @@ export default function App() {
       course={course}
       sessionMinutes={SESSION_MINUTES}
       onOpenLesson={(id) => go(`/${course.id}/${id}`)}
+      onWorksheets={() => go(`/${course.id}/worksheets`)}
       onCatalog={() => go('/')}
     />
   )

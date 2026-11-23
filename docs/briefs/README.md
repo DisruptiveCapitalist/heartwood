@@ -69,6 +69,24 @@ section needed the distinction between the planispheric instrument, which is an
 astronomical computer used standing still, and the mariner's astrolabe, which
 is a different object and Iberian.
 
+**Appendices A, B and C arrived as a typeset PDF, not as a brief.** The
+compass reference, the navigation mathematics and the nine blank worksheets are
+Design's finished artifact rather than a specification, so the file itself is
+the record: `public/heartwood-field-worksheets.pdf`, carried by the web build
+and offered from `#/navigation/worksheets`. Everything in it was checked
+against the lessons and agrees with them — 446 yards over two miles at 7.2°,
+Columbus's declination, 130 yards of width per mile at 3° and 5%, the Seattle
+and New England figures, and every table recomputed in `worksheets.test.js`.
+
+**Two chapter references in it do not survive this folder.** Worksheet C-4,
+*Compass bearings*, is headed "Chapters 8, 9 and 11", but taking and following
+a bearing is Chapter 10; Chapter 11 is using a compass with a map. Worksheet
+C-5, *Map plotting*, is headed "Chapters 10 and 11", and the plotting it
+describes is Chapter 11's. The two look like a single slip that moved along one
+place. The spec is the authority on chapter numbers, so this went back to
+Design rather than being corrected here, and the class's own copy of the sheets
+cites lesson numbers instead.
+
 Electricity & Energy has no separate document: its syllabus arrived inside
 `university-handoff.md` and the design references, and the built syllabus in
 `src/content/electricity/course.js` is now the record of it. **Built: 30/30.**

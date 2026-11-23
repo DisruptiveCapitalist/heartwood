@@ -16,7 +16,7 @@ const STATUS_STYLE = {
   'NOT YET WRITTEN': { bg: 'transparent', bd: 'var(--inert)', fg: 'var(--faint)' }
 }
 
-export default function CourseHome({ course, onOpenLesson, onCatalog, sessionMinutes = 30 }) {
+export default function CourseHome({ course, onOpenLesson, onWorksheets, onCatalog, sessionMinutes = 30 }) {
   const { name, setName } = useLearner()
   const progressOf = useMemo(() => {
     const cache = {}
@@ -166,6 +166,31 @@ export default function CourseHome({ course, onOpenLesson, onCatalog, sessionMin
           ))}
         </div>
       </section>
+
+      {/* The appendices, for the class that has them. A quiet row rather than a
+          second Today card: it is a thing to print once and carry, not a thing
+          to do. */}
+      {course.worksheets && (
+        <section style={{ padding: '38px 0 0' }}>
+          <div className="hw-card" style={{
+            padding: '22px 24px', display: 'flex', gap: 24, flexWrap: 'wrap',
+            alignItems: 'center', justifyContent: 'space-between'
+          }}>
+            <div style={{ flex: '1 1 420px', minWidth: 0 }}>
+              <span className="hw-label">TO TAKE OUTSIDE</span>
+              <h3 style={{ fontSize: 24, fontWeight: 400, margin: '8px 0 0' }}>
+                {course.worksheets.title}
+              </h3>
+              <p style={{ fontSize: 17.5, lineHeight: 1.5, color: 'var(--ink-4)', margin: '8px 0 0', textWrap: 'pretty' }}>
+                <Rich text={course.worksheets.blurb} />
+              </p>
+            </div>
+            <button className="hw-btn" onClick={() => onWorksheets?.()}>
+              OPEN THE SHEETS
+            </button>
+          </div>
+        </section>
+      )}
 
       {/* Map and journal */}
       <section style={{

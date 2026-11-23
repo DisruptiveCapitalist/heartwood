@@ -8,6 +8,11 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   base: './',
+  // Nothing from public/ can come along: one file means one file. The
+  // worksheets screen reads this and offers its own printable sheets instead
+  // of a link to a PDF that is not there.
+  define: { __SINGLE_FILE__: 'true' },
+  publicDir: false,
   build: {
     outDir: 'dist-single',
     // Wider than the default 'modules' target. A file that is going to be

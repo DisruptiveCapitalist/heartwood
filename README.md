@@ -66,7 +66,7 @@ publish a build that fails them.
 npm run build:single
 ```
 
-That writes **Heartwood University.html** into this folder: a single 293 KB
+That writes **Heartwood University.html** into this folder: a single 3.2 MB
 file with the fonts, the styles and the whole app inside it. Email it, drop it in
 a shared folder, double-click it. No install, no server, no network.
 
@@ -303,6 +303,35 @@ the check. The zoom-out is drawn to **true scale** — the bend is 0.7px across 
 county and 8px across a state — because the whole argument is that the ground
 really does look flat for the patch you can see. Exaggerating the curvature to
 make it visible would destroy the lesson while appearing to illustrate it.
+
+## The field worksheets
+
+Appendices A, B and C of the Field Guide — the compass reference, the
+navigation mathematics and the nine blank sheets — live in the Navigation class
+at `#/navigation/worksheets`, with a way in from the class home. They are in
+two places on purpose, and the two are not the same thing:
+
+| Where | What it is |
+| --- | --- |
+| `public/heartwood-field-worksheets.pdf` | Design's typeset copy, seventeen pages. The book's own artifact, unedited. Served from the web build and offered on the screen as *the book's own PDF*. |
+| `src/content/navigation/worksheets.js` | The same three appendices as data, rendered by `src/screens/Worksheets.jsx` and laid out for a printer. |
+
+The second exists for the single-file build, which carries no assets and
+reaches no network: `__SINGLE_FILE__` is defined by both Vite configs, and the
+screen uses it to offer printable sheets instead of a link to a PDF that is not
+there. Print it and you get seventeen pages, one worksheet per sheet, which is
+the book's own count.
+
+Two copies of the same numbers is the arrangement that goes quietly wrong, so
+`worksheets.test.js` checks the arithmetic of every table and then checks the
+shared figures against the lessons they came from — 446 yards against Lesson 7,
+130 yards of width per mile against Lesson 29. Edit one and not the other and
+the suite says so.
+
+The sheets cite **lessons** where the printed appendix cites Field Guide
+chapters, because inside the class the lesson number is the useful pointer —
+and because two of the printed chapter references do not survive checking
+against `field-guide-spec.md`. See `docs/briefs/README.md`.
 
 ## Sending a finished lesson to the handbook writer
 

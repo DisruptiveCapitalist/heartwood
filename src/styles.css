@@ -220,3 +220,113 @@ button:disabled { cursor: default; opacity: .45; }
   border-color: var(--ink) !important;
   box-shadow: 0 2px 0 var(--ink);
 }
+
+/* ---- Field worksheets ---------------------------------------------------
+   Appendices A, B and C of the Field Guide, built into the Navigation class.
+   Everything here is laid out for a printer first: on screen it reads as the
+   rest of Heartwood does, and on paper the furniture goes and each worksheet
+   takes a sheet of its own. See src/screens/Worksheets.jsx. */
+
+.hw-ws-appendix { padding: 46px 0 0; }
+.hw-ws-appendix h2 {
+  font-size: 34px; font-weight: 400; margin: 10px 0 0;
+  padding-bottom: 10px; border-bottom: 1px solid var(--rule);
+}
+.hw-ws-appendix h3 {
+  font-family: var(--sans); font-size: 17px; font-weight: 700;
+  margin: 34px 0 0; color: var(--ink);
+}
+.hw-ws-prose {
+  font-size: 18px; line-height: 1.55; color: var(--ink-2);
+  margin: 12px 0 0; max-width: 46em; text-wrap: pretty;
+}
+
+.hw-ws-figure-block { margin: 24px 0 0; padding: 22px; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r-md); }
+.hw-ws-figure-block figcaption {
+  font-size: 15.5px; line-height: 1.5; color: var(--muted);
+  margin: 16px auto 0; max-width: 46em; text-align: left;
+}
+
+.hw-ws-box {
+  margin: 18px 0 0; padding: 16px 20px; max-width: 46em;
+  background: var(--accent-wash); border: 1px solid var(--accent-edge-2); border-radius: var(--r-md);
+}
+.hw-ws-box p { font-size: 17.5px; line-height: 1.55; color: var(--ink-2); margin: 8px 0 0; }
+
+.hw-ws-table-wrap { margin: 14px 0 0; overflow-x: auto; }
+.hw-ws-caption { font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--muted); margin: 0 0 6px; }
+.hw-ws-table { width: 100%; border-collapse: collapse; font-size: 16px; background: var(--paper); }
+.hw-ws-table th {
+  font-family: var(--sans); font-size: 12px; font-weight: 700; text-align: left;
+  color: var(--ink); padding: 9px 10px;
+  border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--ink);
+}
+.hw-ws-table td { padding: 9px 10px; border-bottom: 1px solid var(--rule-2); color: var(--ink-2); vertical-align: top; }
+.hw-ws-table tbody tr:last-child td { border-bottom: 1.5px solid var(--ink); }
+.hw-ws-blank-row { height: 38px; }
+
+/* A rule you can write on. */
+.hw-ws-blank {
+  display: inline-block; min-width: 6ch;
+  border-bottom: 1px solid var(--field); margin: 0 3px;
+}
+
+.hw-ws-sheet {
+  margin: 40px 0 0; padding: 26px 26px 30px;
+  background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r-md);
+}
+.hw-ws-sheet-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+  flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid var(--ink);
+}
+.hw-ws-sheet-head h3 { font-size: 26px; font-weight: 400; margin: 0; }
+.hw-ws-fields { font-family: var(--sans); font-size: 13px; color: var(--ink-3); margin: 14px 0 0; }
+.hw-ws-intro { font-size: 17.5px; line-height: 1.5; color: var(--ink-2); margin: 10px 0 0; max-width: 46em; text-wrap: pretty; }
+.hw-ws-setup { font-family: var(--sans); font-size: 13px; color: var(--ink-3); margin: 12px 0 0; line-height: 2.1; }
+.hw-ws-grid-wrap { margin: 16px 0 0; }
+.hw-ws-gridnote { font-family: var(--sans); font-size: 12.5px; color: var(--muted); margin: 8px 0 0; line-height: 2; }
+
+.hw-ws-licence {
+  margin: 48px 0 0; padding-top: 16px; border-top: 1px solid var(--rule);
+  font-family: var(--sans); font-size: 12px; color: var(--muted);
+}
+
+/* SVG parts, named so the print rules can reach them. */
+.hw-ws-ink-stroke { stroke: var(--ink); }
+.hw-ws-ink-fill { fill: var(--ink); }
+.hw-ws-rule-stroke { stroke: var(--field); }
+.hw-ws-cardinal-stroke { stroke: var(--accent); }
+.hw-ws-cardinal { fill: var(--accent); font-family: var(--sans); }
+.hw-ws-figure { fill: var(--ink); font-family: var(--sans); }
+.hw-ws-grid { stroke: var(--rule); stroke-width: .7; }
+.hw-ws-grid-heavy { stroke: var(--field); stroke-width: 1.1; }
+
+@media print {
+  body { background: #fff; }
+  .hw-ws { max-width: none; padding: 0; }
+  .hw-ws-chrome { display: none !important; }
+
+  /* One worksheet, one sheet of paper — and never a heading alone at the foot.
+     C-1 follows Appendix C's own heading onto the same page: a page carrying
+     nothing but the words "Field Worksheets" is a page the learner prints,
+     looks at, and throws away. */
+  .hw-ws-sheet, .hw-ws-appendix { break-before: page; break-inside: avoid; border: 0; padding: 0; background: none; }
+  .hw-ws-appendix + .hw-ws-sheet { break-before: auto; }
+  .hw-ws-grid-wrap { break-inside: avoid; }
+
+  /* A caption or a heading belongs to the table under it, and a table that
+     splits across a fold is a table with no headings on its second half. */
+  .hw-ws-table-wrap { break-inside: avoid; }
+  .hw-ws-caption, .hw-ws-appendix h3 { break-after: avoid; }
+
+  .hw-ws-figure-block { border: 0; padding: 0; background: none; }
+  .hw-ws-table, .hw-ws-sheet { background: none; }
+  .hw-ws-table td { border-bottom-color: #c9c9c9; }
+  .hw-ws-box { background: none; border: 1px solid #999; }
+
+  /* Ink, not paper colours. The rose keeps its red cardinals, which is how the
+     book prints it and the only colour on any of these pages. */
+  .hw-ws-grid { stroke: #b9b9b9; }
+  .hw-ws-grid-heavy { stroke: #6d6d6d; }
+  .hw-ws-blank { border-bottom-color: #444; }
+}

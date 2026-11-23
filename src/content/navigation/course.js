@@ -35,6 +35,7 @@ import lesson34 from './lessons/lesson-34.js'
 import lesson35 from './lessons/lesson-35.js'
 import lesson36 from './lessons/lesson-36.js'
 import { COMPLETION, NAVIGATION_ROUTE_IDS } from '../schema.js'
+import worksheets from './worksheets.js'
 
 // Heartwood's fifth class, and the first to change two of the engine's rules.
 //
@@ -66,6 +67,13 @@ export default {
   subtitle: `Knowing where you are, and which way to go`,
   blurb: `The Earth, the Sun, the stars, a compass and a map — and how people everywhere solved the same problems.`,
   meta: `Six weeks · 30 minutes a day · No prerequisites · Understanding over memorization`,
+
+  // Appendices A, B and C of the Field Guide — the compass reference, the
+  // mathematics and the nine blank sheets — reachable at #/navigation/worksheets.
+  // The class has promised these since Lesson 30's closing line; now it has
+  // them. Only this class defines `worksheets`, and the screen and the home
+  // card both appear only where it does.
+  worksheets,
 
   weeks: [
     {
