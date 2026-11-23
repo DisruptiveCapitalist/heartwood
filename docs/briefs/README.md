@@ -91,19 +91,24 @@ numbers, and `worksheets.test.js` holds all three together — every chapter
 cited exists in the spec, and every lesson cited has that chapter in its own
 `fieldGuide` block.
 
-**The hosted PDF is one revision behind on those two headings.** The revision
-above is Appendix C alone, typeset for binding, with folios C–1 to C–9; the
-file the class serves is the standalone A, B and C printable, and it still
-carries the old headings on C-4 and C-5. Nothing else differs. The book's new
-note — "These worksheets, with Appendices A and B, are available as a free
-printable PDF from the free companion course" — sends readers to the class for
-that file, so it wants a re-export from Design with the two corrections in it.
-Until then the class's own sheets are the copy that matches the book.
+**The hosted printable has been re-exported to match, and the two now agree.**
+The book's note — "These worksheets, with Appendices A and B, are available as
+a free printable PDF from the free companion course" — sends readers here for
+that file, so it had to. Appendices A and B are unchanged from the first
+delivery, every page of C is the same but for the two corrected headings, and
+the folios are the standalone run again rather than the bound C–1 to C–9.
+
+A typeset PDF is the one thing in this repository the test suite cannot read:
+its text is drawn as outlines, so no assertion can reach inside it. What it can
+do is notice a change, so `worksheets.js` records the hosted file's SHA-256,
+length and page count and `worksheets.test.js` checks all three. Swap the file
+and the suite fails until somebody has read the new one and written down what
+they found — which is the step that was missing when the hosted copy drifted.
 
 | File | What it is |
 | --- | --- |
-| `handbook-appendix-c-worksheets.pdf` | Design's revised Appendix C, nine sheets, as it will be bound into the book. The authority for the chapter headings. Not served by the app. |
-| `../../public/heartwood-field-worksheets.pdf` | The standalone A + B + C printable, seventeen pages, which the app serves and the book points readers at. Awaiting the re-export described above. |
+| `handbook-appendix-c-worksheets.pdf` | Design's revised Appendix C, nine sheets, as it will be bound into the book, with folios C–1 to C–9 and the note pointing readers at the companion course. The authority for the chapter headings. Not served by the app. |
+| `../../public/heartwood-field-worksheets.pdf` | The standalone A + B + C printable, seventeen pages, which the app serves and the book points readers at. Fingerprinted in `worksheets.js`. |
 
 Electricity & Energy has no separate document: its syllabus arrived inside
 `university-handoff.md` and the design references, and the built syllabus in

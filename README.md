@@ -332,9 +332,14 @@ Each sheet cites both its **lessons** and its Field Guide **chapters**: the
 lesson number for someone working through the class, the chapter number for
 someone with the book open beside them. Two of the printed chapter references
 did not survive checking against `field-guide-spec.md` and Design has corrected
-both — the class carries the corrected numbers, and the test holds the class,
-the spec and the lessons' own `fieldGuide` blocks together. The hosted PDF is
-one revision behind on exactly those two headings; see `docs/briefs/README.md`.
+both, in the book and in the hosted printable alike — the class carries the
+corrected numbers, and the test holds the class, the spec and the lessons' own
+`fieldGuide` blocks together.
+
+The PDF is the one thing here the suite cannot read, because its text is drawn
+as outlines. So `worksheets.js` records its SHA-256, length and page count and
+the test checks them: swapping the file fails the suite until somebody has read
+the new one and written down what they found. See `docs/briefs/README.md`.
 
 ## Sending a finished lesson to the handbook writer
 

@@ -277,6 +277,23 @@ export default {
   printingTips: `Letter paper, "actual size" (not "fit to page"), so the compass rose and scales measure true. Single-sided is easiest to use in the field.`,
   pdf: 'heartwood-field-worksheets.pdf',
   pdfNote: `The book's own typeset copy, seventeen pages, 4.3 MB.`,
+
+  // The hosted file's fingerprint, checked on every test run. A typeset PDF
+  // cannot be read by the suite — its text is drawn as outlines, so nothing
+  // in it can be asserted against — and it drifted out of step with the book
+  // once already, on the two chapter headings below. The hash is therefore a
+  // tripwire rather than a check: swap the file and the suite fails until
+  // somebody has read the new one and written down what they found.
+  //
+  // To update: shasum -a 256 public/heartwood-field-worksheets.pdf
+  pdfFingerprint: {
+    sha256: 'ac96c9e3dda2133f38ac9beb2dbb61e85d4a8a4803bab4a514f03c7fe1f9c92f',
+    bytes: 4476643,
+    pages: 17,
+    checked: `2026-11-23. Design's re-export. Appendices A and B unchanged from the
+      first delivery; C-4 now reads Chapters 8, 9 and 10 and C-5 reads Chapter 11,
+      which are the two corrections, and no other page differs.`
+  },
   licence: `© 2026 D. Steve Sells. Free to print and copy for personal and group (non-commercial) use. Not for resale. Heartwood Press.`,
   appendices: [
     { id: 'A', title: `Compass Reference`, blurb: `The rose, the named directions, conversions and declination.` },

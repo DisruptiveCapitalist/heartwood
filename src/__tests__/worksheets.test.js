@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { describe, it, expect } from 'vitest'
 import { courseById } from '../content/index.js'
@@ -39,10 +40,24 @@ describe('field worksheets', () => {
     }
   })
 
-  it('name the PDF that public/ actually carries', () => {
+  it('name the PDF that public/ actually carries, and the one that was read', () => {
     expect(w.pdf).toBe('heartwood-field-worksheets.pdf')
-    const url = new URL(`../../public/${w.pdf}`, import.meta.url)
-    expect(readFileSync(url).subarray(0, 5).toString()).toBe('%PDF-')
+    const bytes = readFileSync(new URL(`../../public/${w.pdf}`, import.meta.url))
+    expect(bytes.subarray(0, 5).toString()).toBe('%PDF-')
+
+    // A tripwire, not a check. The file's text is drawn as outlines, so no
+    // assertion can reach inside it; what this catches is a swap nobody
+    // wrote down — which is how the hosted copy came to disagree with the
+    // book about two chapter headings. See `pdfFingerprint` for how to
+    // update it, and do that only after reading the new file.
+    const fp = w.pdfFingerprint
+    expect(bytes.length).toBe(fp.bytes)
+    expect(createHash('sha256').update(bytes).digest('hex')).toBe(fp.sha256)
+    expect(fp.checked).toMatch(/\d{4}-\d{2}-\d{2}/)
+
+    const pages = [...bytes.toString('latin1').matchAll(/\/Type\s*\/Page[^s]/g)].length
+    expect(pages).toBe(fp.pages)
+    expect(w.pdfNote).toContain('seventeen pages')
   })
 
   describe('Appendix A — compass reference', () => {
