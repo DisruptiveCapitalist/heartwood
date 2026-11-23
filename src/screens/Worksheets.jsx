@@ -17,12 +17,23 @@ const SINGLE_FILE = typeof __SINGLE_FILE__ !== 'undefined' && __SINGLE_FILE__
 /** `lesson-07` → `7`. */
 const num = (id) => String(Number(id.replace('lesson-', '')))
 
-/** "Lessons 7, 8 and 9" — the class's own pointer, in words. */
+/** "7, 8 and 9" — the book's way of listing them. */
+const listOf = (xs) => (xs.length === 1 ? String(xs[0])
+  : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
+
+/** "Lessons 7, 8 and 9" — the class's own pointer. */
 function lessonLabel(ids) {
   const ns = ids.map(num)
-  const list = ns.length === 1 ? ns[0]
-    : `${ns.slice(0, -1).join(', ')} and ${ns[ns.length - 1]}`
-  return `${ns.length === 1 ? 'LESSON' : 'LESSONS'} ${list}`
+  return `${ns.length === 1 ? 'LESSON' : 'LESSONS'} ${listOf(ns)}`
+}
+
+/** "Chapters 8, 9 and 10" — the book's, for a reader holding it. */
+function chapterLabel(sheet) {
+  const cs = sheet.chapters ?? []
+  if (!cs.length) return null
+  const word = cs.length === 1 ? 'CHAPTER' : 'CHAPTERS'
+  const tail = sheet.appendix ? ` AND APPENDIX ${sheet.appendix}` : ''
+  return `${word} ${listOf(cs)}${tail}`
 }
 
 /** Text with runs of underscores turned into rules you can write on. */
@@ -152,7 +163,12 @@ function Sheet({ sheet }) {
     <section className="hw-ws-sheet">
       <div className="hw-ws-sheet-head">
         <h3>{sheet.id} · {sheet.title}</h3>
-        <span className="hw-label">{lessonLabel(sheet.lessons)}</span>
+        {/* Both pointers: the lesson for someone working through the class,
+            the chapter for someone with the book open beside them. */}
+        <span className="hw-ws-refs">
+          <span className="hw-label">{lessonLabel(sheet.lessons)}</span>
+          <span className="hw-label hw-ws-chapter">{chapterLabel(sheet)}</span>
+        </span>
       </div>
 
       <p className="hw-ws-fields">

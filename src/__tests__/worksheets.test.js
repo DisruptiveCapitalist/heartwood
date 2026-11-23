@@ -20,6 +20,14 @@ const w = course.worksheets
 const lessonSource = (id) =>
   readFileSync(new URL(`../content/navigation/lessons/${id}.js`, import.meta.url), 'utf8')
 
+// Chapter numbers come from the spec, which outranks every other statement of
+// them in this repository — including the book's own typesetting, which is how
+// two wrong headings in Appendix C were caught before print.
+const SPEC = readFileSync(new URL('../../docs/briefs/field-guide-spec.md', import.meta.url), 'utf8')
+const SPEC_CHAPTERS = new Set(
+  [...SPEC.matchAll(/^Chapter (\d+):/gm)].map((m) => Number(m[1]))
+)
+
 const near = (a, b, tol) => Math.abs(a - b) <= tol
 const toNumber = (s) => Number(String(s).replace(/\u2212/g, '-').replace(/[^0-9.\-]/g, ''))
 
@@ -154,7 +162,6 @@ describe('field worksheets', () => {
     })
 
     it('covers the nine subjects the Field Guide spec names', () => {
-      const spec = readFileSync(new URL('../../docs/briefs/field-guide-spec.md', import.meta.url), 'utf8')
       const required = [
         'Shadow observations', 'Solar-time estimates', 'Star observations',
         'Compass bearings', 'Map plotting', 'Triangulation', 'Pace counting',
@@ -162,7 +169,7 @@ describe('field worksheets', () => {
       ]
       expect(w.sheets.map((s) => s.title)).toEqual(required)
       // The spec writes each of them as a line of its own under Appendix C.
-      for (const title of required) expect(spec).toContain(title.replace('-', ' ').replace('Solar time', 'Solar-time'))
+      for (const title of required) expect(SPEC).toContain(title.replace('-', ' ').replace('Solar time', 'Solar-time'))
     })
 
     for (const sheet of w.sheets) {
@@ -170,6 +177,27 @@ describe('field worksheets', () => {
         it('points at lessons that exist in this class', () => {
           expect(sheet.lessons.length).toBeGreaterThan(0)
           for (const id of sheet.lessons) expect(course.lessons[id]).toBeTruthy()
+        })
+
+        it('points at chapters the Field Guide spec has', () => {
+          expect(sheet.chapters.length).toBeGreaterThan(0)
+          for (const n of sheet.chapters) {
+            expect(Number.isInteger(n)).toBe(true)
+            expect(SPEC_CHAPTERS.has(n)).toBe(true)
+          }
+        })
+
+        it('cites the chapter behind every lesson it cites', () => {
+          // The one-way rule. A chapter may be cited with no lesson behind it
+          // — Chapter 27 is Arab and Muslim navigation, which this course
+          // carries as Across Cultures cards — but a lesson whose own
+          // `fieldGuide` block names a chapter the sheet does not cite means
+          // the two pointers have drifted apart.
+          for (const id of sheet.lessons) {
+            const chapter = course.lessons[id].fieldGuide?.chapter
+            expect(chapter).toBeTruthy()
+            expect(sheet.chapters).toContain(chapter)
+          }
         })
 
         it('has room to write', () => {
@@ -224,6 +252,17 @@ describe('field worksheets', () => {
       const bearing = 1760 * Math.tan(3 * Math.PI / 180)
       const distance = 1760 * 0.05
       expect(near(Math.hypot(bearing, distance), 130, 3)).toBe(true)
+    })
+
+    it('carries the two chapter headings Design corrected before print', () => {
+      // Appendix C first read "Chapters 8, 9 and 11" on C-4 and "Chapters 10
+      // and 11" on C-5 — one slip that had moved along a place. Both are
+      // fixed in docs/briefs/handbook-appendix-c-worksheets.pdf, and these are
+      // the corrected numbers. If either reverts, so has the book.
+      expect(w.sheets.find((s) => s.id === 'C-4').chapters).toEqual([8, 9, 10])
+      expect(w.sheets.find((s) => s.id === 'C-5').chapters).toEqual([11])
+      expect(SPEC).toContain('Chapter 10: Taking and Following a Bearing')
+      expect(SPEC).toContain('Chapter 11: Using a Compass with a Map')
     })
 
     it('sends the Polaris correction to the lesson that teaches it', () => {

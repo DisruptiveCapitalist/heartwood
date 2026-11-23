@@ -328,10 +328,13 @@ shared figures against the lessons they came from — 446 yards against Lesson 7
 130 yards of width per mile against Lesson 29. Edit one and not the other and
 the suite says so.
 
-The sheets cite **lessons** where the printed appendix cites Field Guide
-chapters, because inside the class the lesson number is the useful pointer —
-and because two of the printed chapter references do not survive checking
-against `field-guide-spec.md`. See `docs/briefs/README.md`.
+Each sheet cites both its **lessons** and its Field Guide **chapters**: the
+lesson number for someone working through the class, the chapter number for
+someone with the book open beside them. Two of the printed chapter references
+did not survive checking against `field-guide-spec.md` and Design has corrected
+both — the class carries the corrected numbers, and the test holds the class,
+the spec and the lessons' own `fieldGuide` blocks together. The hosted PDF is
+one revision behind on exactly those two headings; see `docs/briefs/README.md`.
 
 ## Sending a finished lesson to the handbook writer
 

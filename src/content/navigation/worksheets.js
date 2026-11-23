@@ -17,14 +17,23 @@
 //    15° east on the Pacific coast is Lesson 7's Seattle figure. If a lesson
 //    changes one of these, this file is wrong and the test will say so.
 //
-// 2. The sheets cite LESSONS, where the printed appendix cites Field Guide
-//    chapters. Inside the class the lesson number is the useful pointer, and
-//    two of the printed chapter references do not survive checking against
-//    `docs/briefs/field-guide-spec.md` — C-4 cites Chapter 11 for taking a
-//    bearing, which is Chapter 10, and C-5 cites Chapter 10 for plotting on a
-//    map, which is Chapter 11. Rather than print a number this repository
-//    believes is wrong, or silently correct Design's artifact, the class
-//    prints its own pointers and the discrepancy went back to Design.
+// 2. Each sheet cites both its LESSONS and its Field Guide CHAPTERS. The
+//    lesson number is the useful pointer inside the class; the chapter number
+//    is what a reader holding the book needs, and the book's own note now
+//    sends that reader here for the printable copy, so the two have to agree.
+//
+//    They did not at first. C-4 was headed "Chapters 8, 9 and 11", but taking
+//    and following a bearing is Chapter 10; C-5 was headed "Chapters 10 and
+//    11", and the plotting it describes is Chapter 11's. Those went back to
+//    Design rather than being corrected in their artifact, and Design's
+//    revision of Appendix C — docs/briefs/handbook-appendix-c-worksheets.pdf —
+//    carries both corrections. The numbers below are that revision's.
+//
+//    `worksheets.test.js` holds the three together: every chapter cited here
+//    exists in the spec, and every lesson cited here has that chapter in its
+//    own `fieldGuide` block. A chapter may be cited with no lesson behind it
+//    — Chapter 27 is Arab and Muslim navigation, which the course carries as
+//    Across Cultures cards rather than as a lesson — but never the reverse.
 
 /** A blank to write on. The renderer turns each run of underscores into a rule. */
 const B = '________'
@@ -165,6 +174,7 @@ export const sheets = [
     id: 'C-1',
     title: `Shadow observations`,
     lessons: ['lesson-12', 'lesson-13'],
+    chapters: [5],
     intro: `Set a stick upright on level ground. Mark the shadow tip at two chosen times; join the marks for a west–east line. Predict first.`,
     setup: [`Prediction: the shadow line will run ${B} °, and the tip will move toward ${B}`],
     columns: ['Mark', 'Clock time', 'Shadow length', 'Notes'],
@@ -175,6 +185,7 @@ export const sheets = [
     id: 'C-2',
     title: `Solar-time estimates`,
     lessons: ['lesson-14'],
+    chapters: [6],
     intro: `Find solar noon from the shortest shadow, then compare with your clock. Expected noon = 12:00 + 4 min × (your longitude − zone meridian), ± the equation of time.`,
     setup: [`Longitude ${B} · Zone meridian ${B} · Difference × 4 min = ${B} · Equation of time today ${B}`],
     columns: ['Clock time', 'Shadow length', 'Clock time', 'Shadow length'],
@@ -185,6 +196,7 @@ export const sheets = [
     id: 'C-3',
     title: `Star observations`,
     lessons: ['lesson-17', 'lesson-18', 'lesson-19'],
+    chapters: [7, 27],
     intro: `Measure the height of Polaris (fists ≈ 10°, or a kamal). Apply the hour correction from Lesson 18's table. Compare with your map latitude.`,
     setup: [`Predicted latitude ${B} · Method: fist / kamal / other ${B}`],
     columns: ['Clock time', 'Polaris height', 'Correction', 'Latitude estimate', 'Map latitude', 'Error'],
@@ -195,6 +207,7 @@ export const sheets = [
     id: 'C-4',
     title: `Compass bearings`,
     lessons: ['lesson-07', 'lesson-08', 'lesson-09'],
+    chapters: [8, 9, 10],
     intro: `Take each bearing twice. Convert with true = magnetic + declination (east +, west −).`,
     setup: [`Declination here ${B} ° E / W · Source and year ${B}`],
     columns: ['Target', 'Bearing 1 (M)', 'Bearing 2 (M)', 'Average (M)', 'True', 'Back bearing'],
@@ -203,7 +216,8 @@ export const sheets = [
   {
     id: 'C-5',
     title: `Map plotting`,
-    lessons: ['lesson-04', 'lesson-10'],
+    lessons: ['lesson-10'],
+    chapters: [11],
     intro: `Copy the features you can identify onto the grid at a stated scale. Mark your plotted position with a dot and a circle for its width.`,
     setup: [`Map sheet ${B} · Scale: one square = ${B} yards`],
     grid: { columns: 20, rows: 14, heavy: 5 },
@@ -213,6 +227,7 @@ export const sheets = [
     id: 'C-6',
     title: `Triangulation`,
     lessons: ['lesson-21', 'lesson-22'],
+    chapters: [12],
     intro: `Three landmarks, three bearings, plotted as true lines. Predict the cut quality from the angles before plotting.`,
     setup: [`Prediction: the weakest line will be ${B} because ${B}`],
     columns: ['Landmark', 'Bearing (M)', 'Bearing (T)', 'Back bearing (T)', 'Angle to next'],
@@ -224,6 +239,7 @@ export const sheets = [
     id: 'C-7',
     title: `Pace counting`,
     lessons: ['lesson-23'],
+    chapters: [13],
     intro: `Walk a measured 100 yards (or metres) several times, on flat, uphill and rough ground. Count double paces.`,
     setup: [`Measured course length ${B} · Surface ${B}`],
     columns: ['Run', 'Ground', 'Double paces', 'Paces per 100', 'Notes'],
@@ -234,6 +250,7 @@ export const sheets = [
     id: 'C-8',
     title: `Dead reckoning`,
     lessons: ['lesson-24', 'lesson-25', 'lesson-29'],
+    chapters: [15, 30],
     intro: `Record each leg. Predict where you will finish and how wide (about 130 yd per mile at 3° and 5%). Then compare.`,
     setup: [`Start ${B} · Last fix ${B} · Time ${B}`],
     columns: ['Leg', 'Time', 'Bearing (T)', 'Paces', 'Distance', 'Running total'],
@@ -244,6 +261,8 @@ export const sheets = [
     id: 'C-9',
     title: `Height measurements`,
     lessons: ['lesson-36'],
+    chapters: [14],
+    appendix: 'B',
     intro: `Height = distance × tan(angle) + eye height. At 45°, height = distance + eye height.`,
     setup: [`Eye height ${B} · Clinometer or method ${B}`],
     columns: ['Object', 'Prediction', 'Distance', 'Angle', 'tan', 'Height', 'Check'],

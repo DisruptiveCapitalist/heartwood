@@ -280,6 +280,8 @@ button:disabled { cursor: default; opacity: .45; }
   flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid var(--ink);
 }
 .hw-ws-sheet-head h3 { font-size: 26px; font-weight: 400; margin: 0; }
+.hw-ws-refs { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; text-align: right; }
+.hw-ws-chapter { color: var(--muted); font-weight: 600; letter-spacing: .12em; }
 .hw-ws-fields { font-family: var(--sans); font-size: 13px; color: var(--ink-3); margin: 14px 0 0; }
 .hw-ws-intro { font-size: 17.5px; line-height: 1.5; color: var(--ink-2); margin: 10px 0 0; max-width: 46em; text-wrap: pretty; }
 .hw-ws-setup { font-family: var(--sans); font-size: 13px; color: var(--ink-3); margin: 12px 0 0; line-height: 2.1; }

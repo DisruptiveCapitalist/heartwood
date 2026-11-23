@@ -78,14 +78,32 @@ against the lessons and agrees with them — 446 yards over two miles at 7.2°,
 Columbus's declination, 130 yards of width per mile at 3° and 5%, the Seattle
 and New England figures, and every table recomputed in `worksheets.test.js`.
 
-**Two chapter references in it do not survive this folder.** Worksheet C-4,
-*Compass bearings*, is headed "Chapters 8, 9 and 11", but taking and following
-a bearing is Chapter 10; Chapter 11 is using a compass with a map. Worksheet
-C-5, *Map plotting*, is headed "Chapters 10 and 11", and the plotting it
-describes is Chapter 11's. The two look like a single slip that moved along one
-place. The spec is the authority on chapter numbers, so this went back to
-Design rather than being corrected here, and the class's own copy of the sheets
-cites lesson numbers instead.
+**Two chapter references in it did not survive this folder, and Design has
+fixed both.** Worksheet C-4, *Compass bearings*, was headed "Chapters 8, 9 and
+11", but taking and following a bearing is Chapter 10; Chapter 11 is using a
+compass with a map. Worksheet C-5, *Map plotting*, was headed "Chapters 10 and
+11", and the plotting it describes is Chapter 11's. The two were a single slip
+that had moved along one place. The spec is the authority on chapter numbers,
+so this went back to Design rather than being corrected here, and the revision
+is `handbook-appendix-c-worksheets.pdf`: C-4 now reads 8, 9 and 10, C-5 reads
+11. The class's sheets carry those corrected numbers beside their lesson
+numbers, and `worksheets.test.js` holds all three together — every chapter
+cited exists in the spec, and every lesson cited has that chapter in its own
+`fieldGuide` block.
+
+**The hosted PDF is one revision behind on those two headings.** The revision
+above is Appendix C alone, typeset for binding, with folios C–1 to C–9; the
+file the class serves is the standalone A, B and C printable, and it still
+carries the old headings on C-4 and C-5. Nothing else differs. The book's new
+note — "These worksheets, with Appendices A and B, are available as a free
+printable PDF from the free companion course" — sends readers to the class for
+that file, so it wants a re-export from Design with the two corrections in it.
+Until then the class's own sheets are the copy that matches the book.
+
+| File | What it is |
+| --- | --- |
+| `handbook-appendix-c-worksheets.pdf` | Design's revised Appendix C, nine sheets, as it will be bound into the book. The authority for the chapter headings. Not served by the app. |
+| `../../public/heartwood-field-worksheets.pdf` | The standalone A + B + C printable, seventeen pages, which the app serves and the book points readers at. Awaiting the re-export described above. |
 
 Electricity & Energy has no separate document: its syllabus arrived inside
 `university-handoff.md` and the design references, and the built syllabus in
