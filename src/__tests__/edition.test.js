@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { courses } from '../content/index.js'
 import { onlyCourseId, isStandalone } from '../lib/edition.js'
 import { edition, COURSE_IDS, SITE } from '../../scripts/editions.mjs'
+import { notFoundPage } from '../../scripts/not-found.mjs'
 
 // Heartwood is built as the university AND as one class at a time: the second
 // is what the Field Guide points a reader at, and what a class offered on its
@@ -169,5 +170,72 @@ describe('the build configurations', () => {
     const pkg = JSON.parse(read('../../package.json'))
     expect(pkg.scripts['build:all']).toBe('node scripts/build-editions.mjs')
     expect(read('../../.github/workflows/pages.yml')).toContain('npm run build:all')
+  })
+})
+
+describe('the page a mistyped address lands on', () => {
+  // One of these addresses is going into a printed book, and GitHub Pages is
+  // case-sensitive with no server-side rewriting: /heartwood/Navigation/ is a
+  // 404 while /heartwood/navigation/ is the class. Pages serves /404.html for
+  // any missing path, which is the one hook there is.
+  const page = notFoundPage({ site: SITE, editions: COURSE_IDS.map(edition) })
+
+  it('offers the university and every class', () => {
+    expect(page).toContain(`${SITE}/`)
+    for (const id of COURSE_IDS) {
+      const ed = edition(id)
+      expect(page, `no link to ${id}`).toContain(ed.url)
+      expect(page, `${id} is not named`).toContain(ed.title.replace(/&/g, '&amp;'))
+    }
+  })
+
+  it('uses absolute links, because it is served at the address that failed', () => {
+    // A relative link from /heartwood/Navigation/ resolves against a folder
+    // that does not exist, so every link here has to carry the whole address.
+    const hrefs = [...page.matchAll(/href="([^"]+)"/g)].map((m) => m[1])
+    expect(hrefs.length).toBeGreaterThan(5)
+    for (const h of hrefs) expect(h).toMatch(/^https:\/\//)
+  })
+
+  it('says why, since capitalisation is the likely cause and is invisible', () => {
+    expect(page).toMatch(/case-sensitive/)
+  })
+
+  it('needs nothing but itself to render', () => {
+    // The app's stylesheet is hashed and sits in a folder this page cannot
+    // assume anything about. A 404 that cannot render is not much of a 404.
+    expect(page).not.toMatch(/<link\b[^>]*\bhref=/)
+    expect(page).not.toMatch(/<script/)
+  })
+
+  it('is written by the build, from what the build actually made', () => {
+    const script = readFileSync(new URL('../../scripts/build-editions.mjs', import.meta.url), 'utf8')
+    expect(script).toContain("writeFileSync(resolve(root, 'dist', '404.html')")
+  })
+})
+
+describe('the QR codes for print', () => {
+  // A printed address cannot be corrected, and most readers will scan rather
+  // than type. The images are unreadable to a human, so the table beside them
+  // is what anyone placing one actually checks against.
+  const dir = new URL('../../docs/qr/', import.meta.url)
+  const readme = readFileSync(new URL('README.md', dir), 'utf8')
+
+  it('exist for the university and every class, for print and for screens', () => {
+    const files = readdirSync(dir)
+    for (const name of ['university', ...COURSE_IDS]) {
+      expect(files, `${name}.svg missing`).toContain(`${name}.svg`)
+      expect(files, `${name}.png missing`).toContain(`${name}.png`)
+    }
+  })
+
+  it('are listed beside the address each one carries', () => {
+    expect(readme).toContain(`<${SITE}/>`)
+    for (const id of COURSE_IDS) expect(readme).toContain(`<${edition(id).url}>`)
+  })
+
+  it('say plainly that they are generated and checked', () => {
+    expect(readme).toContain('scripts/build-qr.mjs')
+    expect(readme).toContain('scripts/verify-qr.mjs')
   })
 })

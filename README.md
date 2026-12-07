@@ -142,6 +142,36 @@ It opens on that class, it has no catalog, its page is titled for it, and the
 other classes **are not in the file** — not hidden, not unreachable, absent. CI
 runs `build:all`, so all six go out on every push to `main`.
 
+### A printed address has to survive being typed
+
+One of these addresses is going into the Field Guide, and a printed link cannot
+be corrected. Two things follow.
+
+GitHub Pages is **case-sensitive** and does no rewriting, so
+`/heartwood/Navigation/` is a 404 while `/heartwood/navigation/` is the class —
+and a reader who capitalised what they typed has no way to tell that is all that
+was wrong. Pages does serve `/404.html` for any missing path, which is the one
+hook available, so `build-editions.mjs` writes one listing the university and
+every class, with absolute links and no stylesheet or script of its own. A
+missing trailing slash is fine: Pages 301s to add it.
+
+And **a QR code means most readers never type anything.**
+
+```bash
+node scripts/build-qr.mjs      # needs: brew install qrencode
+node scripts/verify-qr.mjs
+```
+
+That writes `docs/qr/` — an `.svg` for print and a `.png` for screens and video
+per class, plus the university, at error-correction level H, generated from the
+same addresses the builds use so the code and the URL printed beside it cannot
+drift. `verify-qr.mjs` re-encodes each address and compares byte for byte,
+which catches a stale or hand-edited file; it does not prove qrencode encodes
+correctly, since the same tool is on both sides. That was checked once, by
+decoding a finished image with jsQR and reading the URL back out. Before a proof
+goes to press, scan it with a phone — it is the only check that covers the whole
+chain, ink included.
+
 `HEARTWOOD_SITE` overrides the address those folders print inside themselves,
 which is the one thing to change if the classes ever move to a domain of their
 own. Nothing else is tied to where they are served from: `base: './'` means

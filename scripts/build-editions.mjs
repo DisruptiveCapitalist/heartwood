@@ -24,10 +24,11 @@
 // first time.
 
 import { execFileSync } from 'node:child_process'
-import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, resolve, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { edition, COURSE_IDS, SITE } from './editions.mjs'
+import { notFoundPage } from './not-found.mjs'
 import { courses as allCourses } from '../src/content/index.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -136,6 +137,18 @@ for (const id of ids) {
   }
 
   built.push({ ed, bytes: bytesOf(dir) })
+}
+
+// ---- The page a mistyped address lands on ---------------------------------
+// Written last, so it lists what was actually built. GitHub Pages serves it for
+// any missing path under the site; see scripts/not-found.mjs for why a printed
+// address makes this worth having.
+const notFound = notFoundPage({ site: SITE, editions: COURSE_IDS.map(edition) })
+writeFileSync(resolve(root, 'dist', '404.html'), notFound)
+for (const id of COURSE_IDS) {
+  if (!notFound.includes(edition(id).url)) {
+    throw new Error(`404.html does not offer ${id}, so a reader who mistyped it is still stuck.`)
+  }
 }
 
 console.log('\n--------------------------------------------------------------')

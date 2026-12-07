@@ -106,7 +106,22 @@ A reader who bought the book is owed this class; handing them a shop window with
 four other classes on it, one of which may later carry a price, is not the same
 thing. See "Each class on its own" in the root README for how it is built, and
 `HEARTWOOD_SITE` for the one thing to change if it moves to a domain of its
-own. **Design needs the final address before the appendices go to print.** Appendices A and B are unchanged from the first
+own.
+
+**What Design needs for the appendix**, now that the address is settled on
+GitHub for the time being:
+
+> <https://disruptivecapitalist.github.io/heartwood/navigation/>
+
+with the QR code in `docs/qr/navigation.svg` beside it. Both the code and that
+URL are generated from the same value, and `scripts/verify-qr.mjs` checks them
+against each other, so they cannot drift — but **scan the actual proof with a
+phone before it goes to press.** The address is case-sensitive and all
+lowercase: a capital N is a 404. A mistyped one now lands on a page that lists
+every real address rather than on GitHub's own 404.
+
+Printing this address commits the repository to its name: the URL is
+`<account>.github.io/<repo>/`, so renaming either breaks every copy in print. Appendices A and B are unchanged from the first
 delivery, every page of C is the same but for the two corrected headings, and
 the folios are the standalone run again rather than the bound C–1 to C–9.
 
