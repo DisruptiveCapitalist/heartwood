@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { REFRESHER, LESSONS, parseNumber, close } from '../../content/algebra/algebra-content.js'
 import { readRefresher, writeRefresher, readFamiliar, writeFamiliar, writePathChoice } from '../../lib/algebra.js'
+import WordmarkButton from '../WordmarkButton.jsx'
 
 // MATH REFRESHER — five optional questions, and nothing is scored.
 //
@@ -95,10 +96,7 @@ export default function AlgebraRefresher({ onOpenLesson, onHome, onCatalog }) {
   return (
     <main style={{ maxWidth: 1080, margin: '0 auto', padding: '0 28px 80px' }}>
       <header style={{ padding: '26px 0 18px', borderBottom: '1px solid var(--rule-2)', display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
-        <button onClick={onCatalog} className="hw-link"
-          style={{ fontFamily: 'var(--sans)', fontSize: 11, fontWeight: 700, letterSpacing: '.22em', color: 'var(--accent)', background: 'none', border: 0, padding: 0, cursor: 'pointer' }}>
-          HEARTWOOD UNIVERSITY
-        </button>
+        <WordmarkButton onCatalog={onCatalog} />
         <button onClick={onHome} className="hw-link"
           style={{ fontFamily: 'var(--sans)', fontSize: 12.5, color: 'var(--muted)', background: 'none', border: 0, padding: 0, cursor: 'pointer' }}>
           ← Algebra Companion

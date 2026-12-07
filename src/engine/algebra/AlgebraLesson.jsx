@@ -4,6 +4,7 @@ import { readAlgebra, writeAlgebra, PATH_IDS } from '../../lib/algebra.js'
 import { getVisual } from './visuals/index.js'
 import Problem from './Problem.jsx'
 import StuckPanel from './StuckPanel.jsx'
+import WordmarkButton from '../WordmarkButton.jsx'
 
 // The Algebra Companion's lesson player. One component renders any of the
 // thirty lessons, on any of the three pathways.
@@ -121,10 +122,7 @@ export default function AlgebraLesson({ course, n, path, openStage, openDeeper, 
   return (
     <main style={{ maxWidth: 1080, margin: '0 auto', padding: '0 28px 80px' }}>
       <header style={{ padding: '26px 0 18px', borderBottom: '1px solid var(--rule-2)', display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
-        <button onClick={onCatalog} className="hw-link"
-          style={{ fontFamily: 'var(--sans)', fontSize: 11, fontWeight: 700, letterSpacing: '.22em', color: 'var(--accent)', background: 'none', border: 0, padding: 0, cursor: 'pointer' }}>
-          HEARTWOOD UNIVERSITY
-        </button>
+        <WordmarkButton onCatalog={onCatalog} />
         <button onClick={onHome} className="hw-link"
           style={{ fontFamily: 'var(--sans)', fontSize: 12.5, color: 'var(--muted)', background: 'none', border: 0, padding: 0, cursor: 'pointer' }}>
           ← {course.title}

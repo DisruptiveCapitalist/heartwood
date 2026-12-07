@@ -1,4 +1,5 @@
 import { Rich } from '../lib/rich.jsx'
+import Wordmark from '../engine/Wordmark.jsx'
 
 // The Field Guide's three practical appendices, inside the class.
 //
@@ -208,10 +209,7 @@ export default function Worksheets({ course, onHome, onCatalog }) {
         display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 24,
         padding: '26px 0 18px', borderBottom: '1px solid var(--rule)', flexWrap: 'wrap'
       }}>
-        <a href="#/" onClick={(e) => { e.preventDefault(); onCatalog?.() }}
-          style={{ fontFamily: 'var(--sans)', fontSize: 11, fontWeight: 700, letterSpacing: '.22em', color: 'var(--accent)', textDecoration: 'none' }}>
-          HEARTWOOD UNIVERSITY
-        </a>
+        <Wordmark onCatalog={onCatalog} />
         <a href={`#/${course.id}`} onClick={(e) => { e.preventDefault(); onHome?.() }}
           style={{ fontFamily: 'var(--sans)', fontSize: 12.5, color: 'var(--muted)' }}>
           ← {course.title}

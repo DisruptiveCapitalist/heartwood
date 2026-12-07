@@ -58,7 +58,8 @@ Two ways, depending on what you want them to do with it.
 **A link.** The course is live at <https://disruptivecapitalist.github.io/heartwood/>. It is public, needs no account and works
 on any device — a tablet included, which the file below does not. Pushing to
 `main` rebuilds and redeploys it; the workflow runs the tests first and will not
-publish a build that fails them.
+publish a build that fails them. Every class also has a link of its own —
+see "Each class on its own" below.
 
 **One file they can keep.**
 
@@ -69,6 +70,15 @@ npm run build:single
 That writes **Heartwood University.html** into this folder: a single 3.2 MB
 file with the fonts, the styles and the whole app inside it. Email it, drop it in
 a shared folder, double-click it. No install, no server, no network.
+
+For one class rather than all five, name it:
+
+```bash
+HEARTWOOD_COURSE=navigation npm run build:single
+```
+
+That writes **The Art and Science of Navigation.html** — 2.0 MB, because the
+other four classes are not in it.
 
 If it ever opens to a page headed *"This page did not get to start"*, that is
 the file telling you its JavaScript was not allowed to run — almost always
@@ -99,6 +109,69 @@ Two consequences worth knowing. Changing the dev server's port makes it a
 different address and therefore a different, empty journal. And whatever your
 friend writes stays on their machine — you will not see it, and they will not
 see yours.
+
+## Each class on its own
+
+Heartwood is published twice over: as the university, and as one class at a
+time. The second exists because two promises need it.
+
+The Field Guide tells a reader who bought the book that the Navigation class is
+theirs, and prints a link. What should answer that link is the class — not a
+catalog with four other classes on it. And a class offered on its own has to be
+a thing that can be handed over on its own.
+
+```bash
+npm run build:all                            # the university + every class
+node scripts/build-editions.mjs navigation   # the university + one class
+```
+
+That fills `dist/` with the university at the root and one folder per class,
+which is exactly what GitHub Pages then publishes:
+
+| | |
+|---|---|
+| <https://disruptivecapitalist.github.io/heartwood/> | the university — five classes and a catalog |
+| `…/heartwood/navigation/` | The Art and Science of Navigation, alone |
+| `…/heartwood/physics-i/` | Physics I, alone |
+| `…/heartwood/electricity/` | Electricity & Energy, alone |
+| `…/heartwood/anatomy/` | Anatomy & Physiology, alone |
+| `…/heartwood/algebra/` | the Algebra Companion, alone |
+
+A class folder is a complete, independent copy of the app with one class in it.
+It opens on that class, it has no catalog, its page is titled for it, and the
+other classes **are not in the file** — not hidden, not unreachable, absent. CI
+runs `build:all`, so all six go out on every push to `main`.
+
+`HEARTWOOD_SITE` overrides the address those folders print inside themselves,
+which is the one thing to change if the classes ever move to a domain of their
+own. Nothing else is tied to where they are served from: `base: './'` means
+every asset is addressed relative to its folder, so a class folder works at the
+root of a domain, in a subfolder, or unzipped on a desktop.
+
+### How a class is left out, and why it is checked
+
+Two compile-time constants decide which Heartwood a build is — `__SINGLE_FILE__`
+and `__ONLY_COURSE__`, both documented in `src/lib/edition.js`.
+
+The first attempt at `__ONLY_COURSE__` filtered the finished list of classes,
+and produced a 3.2 MB "standalone" Navigation with the other four inside it. Of
+course it did: an array that mentions all five classes needs all five to exist.
+So the class list in `src/content/index.js` now gives each class **its own
+condition** over the define, which is substituted as a literal — every condition
+folds while the bundle is written, the four unwanted classes end up with no
+reachable reference, and their imports and the hundred and twenty lesson files
+behind them are dropped. The catalog screen goes the same way, from a folded
+branch in `App.jsx`.
+
+That is a bundler behaviour rather than a line of our own code, and "the bundler
+is expected to drop it" is not a thing to take on trust — least of all for a
+file somebody paid for. So both build scripts check the finished output and
+refuse to write a bad one. Each class's subtitle is a sentence that appears in no
+other class, which makes it a serviceable fingerprint: a standalone build must
+contain its own and none of the others, and must not contain the catalog. The
+tests in `src/__tests__/edition.test.js` hold up everything that check depends
+on — that every class has a condition, that no two classes share a subtitle,
+that `index.html` still says the three strings the edition plugin rewrites.
 
 ## What is here
 
@@ -391,7 +464,11 @@ the script says so rather than exporting something wrong.
 ## Adding a class
 
 1. Make a folder beside `physics-i/` with its own `course.js` and `lessons/`.
-2. Add it to the array in `src/content/index.js`.
+2. Add it to the list in `src/content/index.js` — one line, in the same shape as
+   the five already there: `...(ONLY === null || ONLY === '<id>' ? [theClass] : [])`.
+   The condition is what lets the class be built on its own, and what lets the
+   others be left out of its bundle; `edition.test.js` fails if a class has no
+   condition, or a condition names no class.
 
 That is the whole procedure — no UI code. The catalog, the class home and the
 lesson player all render whatever they are handed. Electricity & Energy was
@@ -404,7 +481,12 @@ kicker. `comingClass` in the registry is the dashed placeholder card.
 
 **Do not change a class's `id`.** Progress is stored under
 `heartwood.v1.<courseId>.<lessonId>`, so renaming a class orphans everything the
-learner has written in it.
+learner has written in it. The id is also the class's folder in `dist/` and so
+the last segment of its own web address, which may by then be in print.
+
+**Give it a subtitle no other class has.** Both build scripts use a class's
+subtitle to prove it is alone in its own bundle, and a shared one would make
+that check meaningless. The test suite checks they stay distinct.
 
 *(The original brief said at §18 to build no catalog until the method was
 proven. The university handoff reverses that, and this is the catalog it asks

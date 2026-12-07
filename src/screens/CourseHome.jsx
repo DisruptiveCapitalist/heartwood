@@ -4,6 +4,7 @@ import { useLearner } from '../lib/learner.jsx'
 import { journalText, download } from '../lib/storage.js'
 import { readProgress, todayCard, weekRows, courseMap, journalEntries } from '../lib/progress.js'
 import UnderstandingMap from '../engine/UnderstandingMap.jsx'
+import Wordmark from '../engine/Wordmark.jsx'
 
 // The place the learner lands every day. It answers one question — what am I
 // doing today? — and then gets out of the way. A journey, not a dashboard: no
@@ -35,13 +36,7 @@ export default function CourseHome({ course, onOpenLesson, onWorksheets, onCatal
         display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 24,
         padding: '26px 0 18px', borderBottom: '1px solid var(--rule)', flexWrap: 'wrap'
       }}>
-        <a
-          href="#/"
-          onClick={(e) => { e.preventDefault(); onCatalog?.() }}
-          style={{ fontFamily: 'var(--sans)', fontSize: 11, fontWeight: 700, letterSpacing: '.22em', color: 'var(--accent)', textDecoration: 'none' }}
-        >
-          HEARTWOOD UNIVERSITY
-        </a>
+        <Wordmark onCatalog={onCatalog} />
         <span style={{ fontFamily: 'var(--sans)', fontSize: 12.5, color: 'var(--muted)' }}>
           Learn the heart of a subject. See it in the world.
         </span>

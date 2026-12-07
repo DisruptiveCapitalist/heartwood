@@ -2,4 +2,10 @@ node_modules
 dist
 .DS_Store
 dist-single
-Heartwood University.html
+
+# The one-file builds. There is one per class now as well as one for the whole
+# university, each named after what it contains, so this ignores every HTML
+# file at the root and then keeps back the one that is source: index.html,
+# which is the app's own entry point.
+/*.html
+!/index.html

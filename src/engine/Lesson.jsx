@@ -10,6 +10,7 @@ import ConnectIt from './stages/ConnectIt.jsx'
 import FeynmanIt from './stages/FeynmanIt.jsx'
 import ChallengeIt from './stages/ChallengeIt.jsx'
 import Reflect from './stages/Reflect.jsx'
+import Wordmark from './Wordmark.jsx'
 
 // One component renders every lesson in every subject. Everything that differs
 // between lessons is in the content object.
@@ -67,13 +68,7 @@ export default function Lesson({ course, lesson, onHome, onCatalog, sessionMinut
         padding: '26px 0 18px', borderBottom: '1px solid var(--rule)', flexWrap: 'wrap'
       }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-          <a
-            href="#/"
-            onClick={(e) => { e.preventDefault(); onCatalog?.() }}
-            style={{ fontFamily: 'var(--sans)', fontSize: 11, fontWeight: 700, letterSpacing: '.22em', color: 'var(--accent)', textDecoration: 'none' }}
-          >
-            HEARTWOOD UNIVERSITY
-          </a>
+          <Wordmark onCatalog={onCatalog} />
           <span style={{ fontSize: 21, fontWeight: 400, letterSpacing: '-.01em' }}>
             {course.title} — {course.subtitle}
           </span>

@@ -94,7 +94,19 @@ cited exists in the spec, and every lesson cited has that chapter in its own
 **The hosted printable has been re-exported to match, and the two now agree.**
 The book's note — "These worksheets, with Appendices A and B, are available as
 a free printable PDF from the free companion course" — sends readers here for
-that file, so it had to. Appendices A and B are unchanged from the first
+that file, so it had to.
+
+**The free companion course now has an address of its own, which is what the
+book should print:**
+
+> <https://disruptivecapitalist.github.io/heartwood/navigation/>
+
+That is the Navigation class alone — no catalog, no other classes in the bundle.
+A reader who bought the book is owed this class; handing them a shop window with
+four other classes on it, one of which may later carry a price, is not the same
+thing. See "Each class on its own" in the root README for how it is built, and
+`HEARTWOOD_SITE` for the one thing to change if it moves to a domain of its
+own. **Design needs the final address before the appendices go to print.** Appendices A and B are unchanged from the first
 delivery, every page of C is the same but for the two corrected headings, and
 the folios are the standalone run again rather than the bound C–1 to C–9.
 

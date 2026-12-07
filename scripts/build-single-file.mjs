@@ -1,7 +1,14 @@
 // Produces one self-contained HTML file: no server, no install, no network.
 // Double-clicking it opens Heartwood in the default browser.
 //
-//   node scripts/build-single-file.mjs
+//   node scripts/build-single-file.mjs                   the whole university
+//   HEARTWOOD_COURSE=navigation node scripts/build-single-file.mjs
+//                                                        one class, on its own
+//
+// The second form is the file you attach to an email: a reader who bought the
+// Field Guide, or bought a class, gets that class and nothing else, named after
+// itself, with the other classes absent from the bundle rather than hidden in
+// it. The checks at the foot of this file prove that they are absent.
 //
 // The learner's writing is saved by the browser against that file's location,
 // so keep the file where it is once you start using it.
@@ -10,9 +17,20 @@ import { execFileSync } from 'node:child_process'
 import { readFile, writeFile, rm } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { edition } from './editions.mjs'
+// `courses` is edition-filtered by a compile-time constant that nothing
+// defines in Node, so here — and only here — it is every class. Named for what
+// it is in this context, so nobody reads it as the app's own list.
+import { courses as allCourses } from '../src/content/index.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const out = resolve(root, 'dist-single')
+
+// HEARTWOOD_COURSE is read by vite.single.config.js as well, through the
+// environment this process passes on. Resolving it here first means an unknown
+// id fails before Vite starts rather than halfway through a build.
+const only = process.env.HEARTWOOD_COURSE || null
+const ed = only ? edition(only) : null
 
 execFileSync('npx', ['vite', 'build', '--config', 'vite.single.config.js'], { cwd: root, stdio: 'inherit' })
 
@@ -69,9 +87,45 @@ if (/\bsrc="(?!data:)/.test(single) || /<link\b[^>]*\bhref=/.test(single)) {
   throw new Error('The page still loads something from outside it; this file has to stand alone.')
 }
 
-const file = resolve(root, 'Heartwood University.html')
+// A standalone class has to BE standalone. `__ONLY_COURSE__` filters the class
+// list in src/content/index.js and the bundler is then expected to drop the
+// four classes nobody reaches — but "expected to" is not "did", and a bundle
+// that quietly still carries Anatomy & Physiology is both four times the size
+// it should be and a thing somebody paid for without being given.
+//
+// So this is checked rather than assumed, on the one artifact where checking is
+// easy: the finished text of the page. Each class's subtitle is a sentence that
+// appears nowhere else, which makes it a usable fingerprint for the class.
+if (ed) {
+  const subtitles = allCourses.map((c) => c.subtitle)
+  if (new Set(subtitles).size !== subtitles.length) {
+    throw new Error('Two classes share a subtitle, so it can no longer identify one. Pick another fingerprint.')
+  }
+  if (!single.includes(ed.course.subtitle)) {
+    throw new Error(`The build is meant to be ${ed.title} and the page does not contain it.`)
+  }
+  for (const other of allCourses) {
+    if (other.id === ed.id) continue
+    if (single.includes(other.subtitle)) {
+      throw new Error(
+        `This is meant to be ${ed.title} alone, and ${other.title} is still in the bundle. ` +
+        `Something now reaches every class from the entry point — check what imports ` +
+        `the class list in src/content/index.js, and whether its conditions still fold.`
+      )
+    }
+  }
+  // The catalog screen has nothing to show in a build with one class in it, and
+  // the wordmark it sat behind is no longer a link. Neither should be here.
+  if (single.includes('Your classes. Pick one up where you left it')) {
+    throw new Error('The catalog screen is still in a single-class bundle.')
+  }
+}
+
+const name = ed ? `${ed.title}.html` : 'Heartwood University.html'
+const file = resolve(root, name)
 await writeFile(file, single)
 await rm(out, { recursive: true, force: true })
 
 const kb = (Buffer.byteLength(single) / 1024).toFixed(0)
-console.log(`\nWrote "Heartwood University.html" (${kb} KB). One file — email it, double-click it.`)
+console.log(`\nWrote "${name}" (${kb} KB). One file — email it, double-click it.`)
+if (ed) console.log(`${ed.title} alone. The other ${allCourses.length - 1} classes are not in it.`)

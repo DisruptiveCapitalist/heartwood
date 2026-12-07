@@ -26,7 +26,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run build
+      # The university AND one folder per class — see scripts/build-editions.mjs.
+      # /heartwood/ is the whole thing; /heartwood/navigation/ is the Navigation
+      # class alone, which is the link the Field Guide prints.
+      - run: npm run build:all
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

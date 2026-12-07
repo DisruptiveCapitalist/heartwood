@@ -5,6 +5,7 @@ import {
   conceptLevels, weekRows, todayCard, algebraProgress, readRefresher
 } from '../../lib/algebra.js'
 import ProblemReader from './ProblemReader.jsx'
+import WordmarkButton from '../WordmarkButton.jsx'
 
 // The Algebra Companion's class home.
 //
@@ -37,10 +38,7 @@ export default function AlgebraHome({ course, onOpenLesson, onCatalog, onRefresh
   return (
     <main style={{ maxWidth: 1080, margin: '0 auto', padding: '0 28px 80px' }}>
       <header style={{ padding: '26px 0 18px', borderBottom: '1px solid var(--rule-2)' }}>
-        <button onClick={onCatalog} className="hw-link"
-          style={{ fontFamily: 'var(--sans)', fontSize: 11, fontWeight: 700, letterSpacing: '.22em', color: 'var(--accent)', background: 'none', border: 0, padding: 0, cursor: 'pointer' }}>
-          HEARTWOOD UNIVERSITY
-        </button>
+        <WordmarkButton onCatalog={onCatalog} />
       </header>
 
       <div style={{ padding: '46px 0 30px', maxWidth: 820 }}>
