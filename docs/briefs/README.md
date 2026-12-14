@@ -96,8 +96,7 @@ The book's note — "These worksheets, with Appendices A and B, are available as
 a free printable PDF from the free companion course" — sends readers here for
 that file, so it had to.
 
-**The free companion course now has an address of its own, which is what the
-book should print:**
+**The free companion course has an address of its own:**
 
 > <https://disruptivecapitalist.github.io/heartwood/navigation/>
 
@@ -108,20 +107,27 @@ thing. See "Each class on its own" in the root README for how it is built, and
 `HEARTWOOD_SITE` for the one thing to change if it moves to a domain of its
 own.
 
-**What Design needs for the appendix**, now that the address is settled on
-GitHub for the time being:
+**The book went to press without that address, and this is the record of
+what happened instead.** The printed Field Guide carries no URL and no QR code.
+It says only that a companion course is offered, and gives an address to write
+to:
 
-> <https://disruptivecapitalist.github.io/heartwood/navigation/>
+> heartwoodpress.books@gmail.com
 
-with the QR code in `docs/qr/navigation.svg` beside it. Both the code and that
-URL are generated from the same value, and `scripts/verify-qr.mjs` checks them
-against each other, so they cannot drift — but **scan the actual proof with a
-phone before it goes to press.** The address is case-sensitive and all
-lowercase: a capital N is a 404. A mistyped one now lands on a page that lists
-every real address rather than on GitHub's own 404.
+So the appendix was never set against the web address, and **nothing in print
+depends on the repository's name.** The account and the repo can be renamed, or
+the whole thing moved to a domain, at any time and without breaking a reader's
+copy. The constraint that shaped the two paragraphs above no longer exists.
 
-Printing this address commits the repository to its name: the URL is
-`<account>.github.io/<repo>/`, so renaming either breaks every copy in print. Appendices A and B are unchanged from the first
+Two things follow. The six QR codes in `docs/qr/` have no job at the moment;
+they were generated for an appendix that shipped without them, and they are
+kept for a second edition or for use away from the page. And the delivery of
+the class is now a reply to an email rather than a scan or a typed URL — the
+two replies that fulfil the book's promise are drafted in
+`docs/reader-replies.md`, and the standard one is a link with no attachments,
+because the class serves the printable PDF itself.
+
+Appendices A and B are unchanged from the first
 delivery, every page of C is the same but for the two corrected headings, and
 the folios are the standalone run again rather than the bound C–1 to C–9.
 
