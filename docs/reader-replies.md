@@ -70,14 +70,18 @@ Attach:
 > runs from your own machine. It does not need the internet, and there is
 > nothing to install.
 >
-> Two things about this version:
+> Two things worth knowing about this version:
 >
-> Keep the file where you first put it. The class saves your progress against
-> that location, so moving it later will look as though you have started over.
+> Running from a file rather than from a website, browsers are inconsistent
+> about remembering what you type into it. So if you write something in the
+> journal that you want to keep, use the **Keep a copy** button on the class's
+> front page before you close it — that saves your writing out as a plain text
+> file you own. If the link ever does start working for you, the online version
+> remembers reliably and is the better place to settle in.
 >
-> The worksheets are inside the file and print from the page, but a typeset PDF
-> cannot travel inside a single file, so it is attached separately. That is the
-> one the book refers to.
+> The worksheets are inside the file and print straight from the page, but a
+> typeset PDF cannot travel inside a single file, so it is attached separately.
+> That is the one the book refers to.
 >
 > With thanks,
 > Heartwood Press
@@ -116,6 +120,17 @@ is not committed:
 That build refuses to write a file containing any other class's subtitle or the
 catalog screen, so a file it produces is the Navigation class and nothing else.
 Rebuild it whenever the class changes; do not keep an old copy to hand out.
+
+**Progress in the single file.** Storage from a `file://` page is not covered
+by the standard and browsers differ: some keep it, some discard it, and Chrome
+has historically pooled every local file into one shared bucket rather than
+keeping them apart. `src/lib/storage.js` fails silently by design — `write`
+returns false and nothing is shown — so a reader would never be told their
+writing had not been kept. **Do not promise persistence in the file version.**
+The reply points them at the journal's *Keep a copy* button instead, which
+writes a plain text file and does not depend on any of this. The hosted class
+has none of this problem, which is the other reason the link is the default,
+and the reason a class that is ever *sold* should be sold as the link.
 
 **The PDF.** `public/heartwood-field-worksheets.pdf`, seventeen pages, SHA-256
 `ac96c9e3dda2133f38ac9beb2dbb61e85d4a8a4803bab4a514f03c7fe1f9c92f`. The suite
